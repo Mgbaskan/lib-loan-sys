@@ -1,171 +1,80 @@
-# Kütüphane Ödünç Sistemi
+<h1 align="center">Library Loan System</h1>
 
-.NET Framework 4.7.2 ile oluşturulmuş, kütüphane operasyonlarını (kitaplar, üyeler, ödünçler ve iadeler) yönetmek için Windows Forms masaüstü uygulaması.
+<p align="center">A C# Windows Forms desktop application for library catalog, member, loan and return management backed by SQL Server.</p>
 
-## Genel Bakış
+<p align="center">
+  <img alt="C#" src="https://img.shields.io/badge/C%23-512BD4?style=flat-square" />
+  <img alt=".NET Framework 4.7.2" src="https://img.shields.io/badge/.NET%20Framework%204.7.2-512BD4?style=flat-square" />
+  <img alt="SQL Server" src="https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square" />
+  <img alt="WinForms" src="https://img.shields.io/badge/WinForms-334155?style=flat-square" />
+  <a href="LICENSE.txt"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" /></a>
+</p>
 
-Kütüphane Ödünç Sistemi, kütüphane operasyonlarını kolaylaştırmak için tasarlanmış kapsamlı bir yönetim aracıdır. Kütüphane envanterini, üye kayıtlarını ve ödünç/iade işlemlerini yönetmek için sezgisel bir grafik arayüz sağlar.
+## Overview
 
-## Özellikler
+Library Loan System is a desktop library management project with separate operational forms, a shared UI styling layer and SQL Server data access. It is designed around catalog management and the book lending lifecycle.
 
-- **Kitap Yönetimi** - Kütüphane kataloğuna kitap ekleme, düzenleme ve yönetim
-- **Üye Yönetimi** - Kütüphane üyelerini kayıt etme ve yönetme
-- **Yazar Yönetimi** - Kitap yazarlarını ve bilgilerini yönetme
-- **Kategori Yönetimi** - Kitapları kategorilere göre düzenleme
-- **Ödünç Yönetimi** - Üyelere kitap ödünç verme kayıtları
-- **Aktif Ödünçler İzleme** - Devam eden ödünçleri görüntüleme ve izleme
-- **İade Yönetimi** - Kitap iadelerini işleme ve kayıtları güncelleme
-- **Girdi Doğrulama** - Tüm kullanıcı girdileri için kapsamlı doğrulama
-- **Modern UI Teması** - Tutarlı temalandırma ile tasarlanmış Windows Forms arayüzü
+## Modules
 
-## Teknoloji Yığını
+| Module | Responsibility |
+| --- | --- |
+| Books | Catalog and stock management |
+| Members | Library member records |
+| Authors & categories | Catalog classification and reference data |
+| Loans | Record book lending |
+| Active loans | View outstanding lending records |
+| Returns | Process book returns |
 
-- **Platform**: .NET Framework 4.7.2
-- **UI Framework**: Windows Forms
-- **Veritabanı**: SQL Server (SqlClient aracılığıyla)
-- **Dil**: C#
+## Technology stack
 
-## Proje Yapısı
+| Layer | Technology |
+| --- | --- |
+| Desktop UI | C# / Windows Forms |
+| Runtime | .NET Framework 4.7.2 |
+| Database | Microsoft SQL Server |
+| Data access | Microsoft.Data.SqlClient |
+| Development | Visual Studio / NuGet |
 
-```
-LibraryLoanSystem/
-├── Forms/                          # Kullanıcı Arayüzü formları
-│   ├── MainForm.cs                 # Ana uygulama penceresi
-│   ├── BooksForm.cs                # Kitap yönetimi arayüzü
-│   ├── MembersForm.cs              # Üye yönetimi arayüzü
-│   ├── AuthorsForm.cs              # Yazar yönetimi arayüzü
-│   ├── CategoriesForm.cs           # Kategori yönetimi arayüzü
-│   ├── LoansForm.cs                # Ödünç oluşturma arayüzü
-│   ├── ActiveLoansForm.cs          # Aktif ödünçler izleme arayüzü
-│   ├── ReturnsForm.cs              # İade işleme arayüzü
-│   ├── BaseForm.cs                 # Ortak işlevlere sahip temel form sınıfı
-│   ├── ControlStyler.cs            # UI şekillendirme ve temalandırma
-│   ├── Theme.cs                    # Tema yapılandırması
-│   ├── InputValidationHelper.cs    # Girdi doğrulama yardımcıları
-│   └── DesignTimeHelper.cs         # Tasarım zamanı yardımcı yardımcıları
-├── DataAccess/                     # Veri erişim katmanı
-│   ├── Database.cs                 # Veritabanı bağlantı yapılandırması
-│   └── DbHelper.cs                 # Veritabanı işlem yardımcıları
-├── Properties/                     # Derleme özellikleri ve kaynaklar
-├── Program.cs                      # Uygulama giriş noktası
-└── LibraryLoanSystem.csproj        # Proje dosyası
-```
+## Getting started
 
-## Başlangıç
+1. Install Visual Studio with the .NET desktop development workload and the .NET Framework 4.7.2 targeting pack.
+2. Clone the repository:
 
-### Gereksinimler
-
-- .NET Framework 4.7.2 veya üstü
-- SQL Server (SQLEXPRESS veya eşdeğeri)
-- Visual Studio 2017 veya üstü (geliştirme için)
-
-### Kurulum
-
-1. Depoyu klonlayın:
    ```bash
-   git clone https://github.com/Mgbaskan/LibraryLoanSystem.git
+   git clone https://github.com/Mgbaskan/lib-loan-sys.git
+   cd lib-loan-sys
    ```
 
-2. Visual Studio'da `LibraryLoanSystem.sln` dosyasını açın
+3. Review [database/lib_loan_sys.sql](database/lib_loan_sys.sql) and run the adapted script in SQL Server Management Studio to initialize `KutuphaneDB`. The script contains instance-specific file paths and compatibility level 170; adjust these for your SQL Server installation and version before execution.
+4. Open [LibraryLoanSystem.sln](LibraryLoanSystem.sln) in Visual Studio and restore NuGet packages.
+5. Check the connection settings in [Database.cs](LibraryLoanSystem/DataAccess/Database.cs). The default uses the local SQLEXPRESS instance with Windows authentication.
+6. Build and launch the solution with F5.
 
-3. `DataAccess/Database.cs` dosyasında veritabanı bağlantı dizesini yapılandırın:
-   ```csharp
-   public static string ConnectionString = 
-       "Server=SERVERİNİZ\\SQLEXPRESS;Database=KutuphaneDB;Trusted_Connection=True;TrustServerCertificate=True;";
-   ```
+## Project structure
 
-4. SQL Server'da `KutuphaneDB` veritabanını gerekli tablolarla oluşturun
-
-5. Uygulamayı derleyin ve çalıştırın
-
-### Uygulamayı Çalıştırma
-
-Visual Studio'da `F5` tuşuna basın veya Başlat düğmesine tıklayarak uygulamayı başlatın.
-
-## Çekirdek Bileşenler
-
-### Forms Katmanı
-- **MainForm**: Tüm yönetim modüllerine gezinme özelliğine sahip uygulamanın giriş noktası
-- **Entity Forms**: Kitaplar, üyeler, yazarlar ve kategorileri yönetmek için ayrı formlar
-- **Transaction Forms**: Ödünç oluşturma, aktif ödünçleri izleme ve iade işleme
-- **Styling System**: `ControlStyler` ve `Theme` aracılığıyla merkezi kontrol şekillendirmesi
-
-### Veri Erişim Katmanı
-- **Database**: SQL Server bağlantı dizesini yöneten statik sınıf
-- **DbHelper**: Veritabanı işlemleri için yardımcı araçlar
-
-### Yardımcı Araçlar
-- **InputValidationHelper**: Tüm formlarda kullanıcı girdilerini doğrular
-- **DesignTimeHelper**: Visual Studio tasarımcısında tasarım zamanı renderingini işler
-
-## Özelliklerin Detayları
-
-### Kitap Yönetimi
-- Kitap detaylarıyla yeni kitaplar ekleme (başlık, ISBN, kategori, yazar)
-- Mevcut kitap bilgilerini düzenleme
-- Katalogdaki tüm kitapları görüntüleme
-- Kitap envanter durumunu yönetme
-
-### Üye Yönetimi
-- Yeni kütüphane üyelerini kayıt etme
-- Üye iletişim bilgilerini saklama
-- Üye detaylarını ve geçmişini görüntüleme
-- Üye durumunu yönetme
-
-### Ödünç İşlemi
-- Üyelere yeni ödünçler oluşturma
-- Aktif ödünçleri gerçek zamanlı izleme
-- Ödünç geçmişini ve son tarihlerini görüntüleme
-- Otomatik son tarih hesaplaması
-
-### İade İşlemi
-- Üyelerden kitap iadelerini işleme
-- İade sonrasında envanteri güncelleme
-- İade makbuzları oluşturma
-- İade geçmişini izleme
-
-## Kullanıcı Arayüzü / Deneyim
-
-Uygulama aşağıdaki özellikleri içerir:
-- Temiz, modern Windows Forms arayüzü
-- Tüm formlarda tutarlı temalandırma
-- Kullanıcı dostu hata mesajları ile girdi doğrulama
-- Modüller arasında sezgisel gezinti
-- Duyarlı kontroller ve iletişim kutuları
-
-## Geliştirme
-
-### Geliştirme için Gereksinimler
-- Visual Studio 2017 veya 2019+
-- .NET Framework 4.7.2 SDK
-
-### Derleme
-```bash
-dotnet build
+```text
+lib-loan-sys/
+├── LibraryLoanSystem.sln
+├── LibraryLoanSystem/
+│   ├── Forms/          # Management screens and shared UI helpers
+│   ├── DataAccess/     # Database connection and query helpers
+│   ├── Properties/
+│   └── Program.cs      # Application entry point
+├── database/
+│   └── lib_loan_sys.sql
+└── docs/
+    └── LibraryLoanSystem_Sunum.pptx
 ```
 
-### Veritabanı Kurulumu
-Uygulama, aşağıdaki tablolara sahip `KutuphaneDB` adında bir SQL Server veritabanı gerektirir:
-- Kitaplar
-- Üyeler
-- Yazarlar
-- Kategoriler
-- Ödünçler
-- İadeler
+## Documentation
 
-## Lisans
+- [Database schema](database/lib_loan_sys.sql)
+- [Project presentation (Turkish, PowerPoint)](docs/LibraryLoanSystem_Sunum.pptx)
 
-Bu proje eğitim ve kütüphane yönetimi amaçları için olduğu gibi sağlanmaktadır.
+## Current scope
 
-## Depo
+This is a desktop educational project. Review database configuration, permissions and connection security before deploying it in a real library environment.
 
-- **GitHub**: [https://github.com/Mgbaskan/LibraryLoanSystem](https://github.com/Mgbaskan/LibraryLoanSystem)
-- **Branch**: master
+## License
 
-## Yazar
-
-Mgbaskan
-
----
-
-Sorunlar, özellik istekleri veya katkılar için lütfen GitHub deposunu ziyaret edin.
+See [LICENSE.txt](LICENSE.txt) for the MIT license.
